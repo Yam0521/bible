@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1F4E79">
+  <title>Bible</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button type="button" class="passage-btn" id="passage-btn"><span id="passage-label">Matthew 1</span> <span class="i-down"></span></button>
+    <button type="button" class="pill" id="translation-btn" aria-label="Change translation"><span id="translation-label">KJV</span> <span class="i-down"></span></button>
+    <span class="spacer"></span>
+    <div class="segmented view-switch tablet-only" id="view-switch" role="group" aria-label="View" hidden>
+      <button type="button" data-mode="read" aria-pressed="true">Read + explain</button>
+      <button type="button" data-mode="compare" aria-pressed="false">Compare</button>
+    </div>
+    <button type="button" class="icon-btn" data-go="search" aria-label="Search"><span class="i-search"></span></button>
+    <button type="button" class="icon-btn tablet-only" data-go="notes" aria-label="My notes"><span class="i-notes"></span></button>
+    <button type="button" class="icon-btn tablet-only" data-go="settings" aria-label="Settings"><span class="i-settings"></span></button>
+  </header>
+
+  <div class="layout" id="layout">
+    <main class="reader" id="reader" aria-live="polite"></main>
+    <aside class="explain-panel" id="explain-panel" hidden></aside>
+  </div>
+  <div class="action-bar" id="action-bar" hidden></div>
+
+  <section class="screen" id="screen" hidden>
+    <header class="screen-head">
+      <button type="button" class="icon-btn" id="screen-close" aria-label="Close"><span class="i-close"></span></button>
+      <h1 id="screen-title"></h1>
+      <span class="spacer"></span>
+      <span class="muted" id="screen-aside"></span>
+    </header>
+    <div class="screen-body" id="screen-body"></div>
+  </section>
+
+  <nav class="tabs phone-only" aria-label="Main">
+    <button type="button" data-go="read" aria-current="page"><span class="i-book"></span>Read</button>
+    <button type="button" data-go="search"><span class="i-search"></span>Search</button>
+    <button type="button" data-go="notes"><span class="i-notes"></span>My notes</button>
+    <button type="button" data-go="settings"><span class="i-settings"></span>Settings</button>
+  </nav>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
